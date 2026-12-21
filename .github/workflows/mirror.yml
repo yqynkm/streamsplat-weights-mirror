@@ -16,7 +16,7 @@ jobs:
         run: pip install gdown
       - name: Download weights from Google Drive folder
         run: |
-          python -c "import gdown; gdown.download_folder(id='1miH90t-hTwxfv0lc876_x1Xc7ZkoOFCY', output='weights', remaining_ok=True, quiet=False)"
+          python -c "import gdown; gdown.download_folder(id='1miH90t-hTwxfv0lc876_x1Xc7ZkoOFCY', output='weights',  quiet=False)"
           echo "=== downloaded ==="
           ls -lh weights/
       - name: Publish to Release
