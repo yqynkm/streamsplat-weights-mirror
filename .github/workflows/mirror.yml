@@ -1,0 +1,27 @@
+name: Mirror StreamSplat weights
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install gdown
+        run: pip install gdown
+      - name: Download weights from Google Drive folder
+        run: |
+          python -c "import gdown; gdown.download_folder(id='1miH90t-hTwxfv0lc876_x1Xc7ZkoOFCY', output='weights', remaining_ok=True, quiet=False)"
+          echo "=== downloaded ==="
+          ls -lh weights/
+      - name: Publish to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: weights-v1
+          name: StreamSplat weights
+          files: weights/*
